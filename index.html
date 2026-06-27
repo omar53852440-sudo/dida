@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dida</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial;
+    overflow:hidden;
+    background: radial-gradient(circle,#0f0c29,#302b63,#24243e);
+    color:white;
+    text-align:center;
+}
+
+/* START SCREEN */
+#startScreen{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff004c,#ff6b81);
+    color:white;
+    cursor:pointer;
+}
+
+/* MAIN */
+#main{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* TITLE */
+h1{
+    margin-top:15px;
+    font-size:55px;
+    text-shadow:0 0 15px #ff004c;
+}
+
+/* MESSAGE */
+.message{
+    width:90%;
+    margin:15px auto;
+    font-size:16px;
+    line-height:1.6;
+    min-height:90px;
+}
+
+/* CENTER */
+.center{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* BOX */
+.gift-box{
+    width:200px;
+    height:200px;
+    position:relative;
+    cursor:pointer;
+}
+
+/* BODY */
+.box{
+    width:200px;
+    height:200px;
+    background:linear-gradient(145deg,#1a0000,#8b0000);
+    border:3px solid #000;
+    border-radius:10px;
+    position:absolute;
+}
+
+/* LID */
+.lid{
+    width:200px;
+    height:65px;
+    background:linear-gradient(145deg,#ff004c,#000);
+    border:3px solid #000;
+    position:absolute;
+    top:0;
+    transform-origin:top;
+    transition:0.6s;
+}
+
+/* RIBBON */
+.ribbon-v,
+.ribbon-h{
+    position:absolute;
+    background:#ff004c;
+}
+
+.ribbon-v{
+    width:16px;
+    height:200px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.ribbon-h{
+    width:200px;
+    height:16px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+/* BOW */
+.bow{
+    position:absolute;
+    top:-35px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:40px;
+}
+
+/* IMAGE */
+.back{
+    position:absolute;
+    width:200px;
+    height:200px;
+    transform:scale(0);
+    opacity:0;
+    transition:0.6s;
+}
+
+.back img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* OPEN */
+.gift-box.open .lid{
+    transform:rotateX(-120deg);
+}
+
+.gift-box.open .back{
+    transform:scale(1);
+    opacity:1;
+}
+
+/* FLOATING */
+.floating{
+    position:absolute;
+    top:-10vh;
+    font-size:22px;
+    animation:fall linear forwards;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    from{transform:translateY(-10vh);opacity:1;}
+    to{transform:translateY(110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div id="startScreen">
+    <button onclick="start()">Start Dida</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+    <h1>Dida ✨</h1>
+
+    <div class="message" id="msg"></div>
+
+    <div class="center">
+        <div class="gift-box" id="box" onclick="toggleBox()">
+
+            <div class="lid"></div>
+            <div class="box"></div>
+
+            <div class="ribbon-v"></div>
+            <div class="ribbon-h"></div>
+
+            <div class="bow">🎀</div>
+
+            <div class="back">
+                <img src="dida.jpg">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="music" loop>
+        <source src="love.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<script>
+
+let text = "أنا آسف متزعليش مني عارف اني زعلتك جامد اوي بس انتي برضو زودتيها شويه كان لازم ادايق بس انا مقدرش ازعل منك او مكلمكيش تاني كله كلام حقك عليه ديدا متزعليش ولو مش عجبك اسم ديدا فهوا عجبني بقا 😂 اوعديني انك هتفضلي جنبي مش هتبعد خالص حتي لو حصل اي 🤝 افتحي الهديه بقا 😁";
+
+let i = 0;
+
+/* START */
+function start(){
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("main").style.display="flex";
+
+    typeWriter();
+    rain();
+}
+
+/* TYPE WRITER */
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("msg").innerHTML += text[i];
+        i++;
+        setTimeout(typeWriter, 25);
+    }
+}
+
+/* OPEN BOX + MUSIC */
+function toggleBox(){
+    let box = document.getElementById("box");
+    let music = document.getElementById("music");
+
+    box.classList.toggle("open");
+
+    if(box.classList.contains("open")){
+        music.play(); // 🔥 تشتغل عند الفتح
+    }else{
+        music.pause(); // توقف عند القفل
+    }
+}
+
+/* HEARTS & ROSES */
+function rain(){
+    setInterval(()=>{
+        let el = document.createElement("div");
+        el.className = "floating";
+
+        el.innerHTML = Math.random() > 0.5 ? "❤️" : "🌹";
+
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (15 + Math.random() * 25) + "px";
+        el.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+        document.body.appendChild(el);
+
+        setTimeout(()=>el.remove(),7000);
+
+    },200);
+}
+
+</script>
+
+</body>
+</html>
